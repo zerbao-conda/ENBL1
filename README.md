@@ -1,7 +1,7 @@
 ## 代码使用简介
 
-1. 下载好数据集，代码中默认使用的是花分类数据集，下载地址: [https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz](https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz)
-2. 在 `train.py`脚本中将 `--data-path`设置成解压后的 `flower_photos`文件夹绝对路径
+1. 下载好数据集，代码中默认使用的是番茄分类数据集 
+2. 在 `train.py`脚本中将 `--data-path`设置成解压后的 `tomatoes_photos`文件夹绝对路径
 3. 下载预训练权重，根据自己使用的模型下载对应预训练权重：[pre_efficientnetv2-s.pth](https://github.com/AubreyFeng/Classification-of-flowers/releases/download/%E9%A2%84%E6%9D%83%E9%87%8D%E6%96%87%E4%BB%B6/pre_efficientnetv2-s.pth)
 4. 下载预训练权重，在 `model.py`文件中每个模型都有提供预训练权重的下载地址，根据自己使用的模型下载对应预训练权重
 5. 在 `train.py`脚本中将 `--weights`参数设成下载好的预训练权重路径
