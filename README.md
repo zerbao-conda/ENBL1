@@ -1,12 +1,38 @@
-## 代码使用简介
+COVID-19 Radiography Classification (ENBL1)
+本项目是一个基于 PyTorch 框架开发的深度学习图像分类项目，旨在通过番茄病虫害图片自动识别5种病害类别。
 
-1. 下载好数据集，代码中默认使用的是番茄分类数据集 
-2. 在 `train.py`脚本中将 `--data-path`设置成解压后的 `tomatoes_photos`文件夹绝对路径
-3. 下载预训练权重，根据自己使用的模型下载对应预训练权重：[pre_efficientnetv2-s.pth](https://github.com/AubreyFeng/Classification-of-flowers/releases/download/%E9%A2%84%E6%9D%83%E9%87%8D%E6%96%87%E4%BB%B6/pre_efficientnetv2-s.pth)
-4. 下载预训练权重，在 `model.py`文件中每个模型都有提供预训练权重的下载地址，根据自己使用的模型下载对应预训练权重
-5. 在 `train.py`脚本中将 `--weights`参数设成下载好的预训练权重路径
-6. 设置好数据集的路径 `--data-path`以及预训练权重的路径 `--weights`就能使用 `train.py`脚本开始训练了(训练过程中会自动生成 `class_indices.json`文件)
-7. 在 `predict.py`脚本中导入和训练脚本中同样的模型，并将 `model_weight_path`设置成训练好的模型权重路径(默认保存在weights文件夹下)
-8. 在 `predict.py`脚本中将 `img_path`设置成你自己需要预测的图片绝对路径
-9. 设置好权重路径 `model_weight_path`和预测的图片路径 `img_path`就能使用 `predict.py`脚本进行预测了
-10. 如果要使用自己的数据集，请按照花分类数据集的文件结构进行摆放(即一个类别对应一个文件夹)，并且将训练以及预测脚本中的 `num_classes`设置成你自己数据的类别数
+📌 项目功能
+自定义 CNN 模型：使用model/cnn.py中定义的simplecnn结构。
+自动化训练流程：包含数据增强、标签映射、损失计算及模型评估。
+最佳模型保存：训练过程中自动监控测试集准确率，并保存表现最好的权重文件 
+硬件加速：支持 CUDA GPU 加速训练。
+
+📂 目录结构
+Plaintext
+PyTorch_NN/
+├── dataset/                    # 数据集目录
+│   └── COVID_19_Radiography_Dataset/
+│       ├── train/              # 训练集
+│       ├── test/               # 测试集
+│       └── val/                # 验证集
+├── model/
+│   └── cnn.py                  # SimpleCNN 模型定义
+├── model_pth/
+│   └── best.pth                # 训练好的最优模型权重
+├── train.py                    # 训练与评估脚本
+└── test.py                     # 模型结构验证脚本
+🚀 快速开始
+1. 环境准备
+确保你的环境中安装了以下依赖：
+pip install torch torchvision tqdm
+2. 数据集配置
+请确保数据集路径正确。如果路径报错，请检查train.py中的root参数。
+3. 训练模型
+运行训练脚本开始训练：
+默认参数：Batch Size: 32，Epochs: 10，Learning Rate: 0.001。
+训练完成后，模型将保存在model_pth/best.pth
+4. 验证模型
+你可以使用test.py快速验证模型是否能处理输入张量：
+📊 实验结果
+模型在测试集上会输出 Test Loss 和 Accuracy。
+注意：如果遇到FileNotFoundError，请检查 Windows 下的路径反斜杠转义问题。
